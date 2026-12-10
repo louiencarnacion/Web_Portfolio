@@ -1,11 +1,840 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Louie T. Encarnacion - Portfolio</title>
+  <style>
+    :root {
+      --bg-canvas: #eef2f0;
+      --bg-panel: #ffffff;
+      --bg-tile: #f6f9f8;
+      --forest: #064e3b;
+      --emerald: #059669;
+      --emerald-soft: #d1fae5;
+      --amber: #d97706;
+      --ink: #111827;
+      --sub: #4b5563;
+      --line: #d1d5db;
+      --shadow: 0 18px 40px rgba(6, 78, 59, 0.1);
+    }
+
+    body.slate-dark {
+      --bg-canvas: #0b1114;
+      --bg-panel: #121c21;
+      --bg-tile: #18252c;
+      --forest: #34d399;
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.16);
+      --amber: #fbbf24;
+      --ink: #f3f4f6;
+      --sub: #9ca3af;
+      --line: #263740;
+      --shadow: 0 22px 48px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--ink);
+      line-height: 1.55;
+      padding: 20px 14px 44px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Top Scroll Indicator */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--emerald), var(--amber));
+      z-index: 100;
+    }
+
+    .shell {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 20px;
+      align-items: start;
+      animation: shellIn 0.55s ease-out both;
+    }
+
+    @keyframes shellIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Left Sticky Profile Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 18px;
+      background-color: var(--bg-panel);
+      border: 1px solid var(--line);
+      border-top: 5px solid var(--emerald);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .avatar-box {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--forest), var(--emerald));
+      color: #ffffff;
+      font-size: 1.45rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 18px rgba(5, 150, 105, 0.28);
+      animation: floatBadge 3.2s ease-in-out infinite;
+    }
+
+    @keyframes floatBadge {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .side-name {
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .side-role {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--emerald);
+      margin-top: 4px;
+    }
+
+    .side-unit {
+      font-size: 0.82rem;
+      color: var(--sub);
+      margin-top: 2px;
+    }
+
+    .side-nav {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .side-link {
+      text-decoration: none;
+      color: var(--sub);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 9px;
+      transition: all 0.2s ease;
+    }
+
+    .side-link:hover,
+    .side-link.active {
+      background-color: var(--emerald-soft);
+      color: var(--forest);
+      transform: translateX(3px);
+    }
+
+    .side-meta {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 0.8rem;
+      color: var(--sub);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .side-meta strong {
+      color: var(--ink);
+    }
+
+    .mode-toggle {
+      margin-top: 16px;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background-color: var(--bg-tile);
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-toggle:hover {
+      border-color: var(--emerald);
+      background-color: var(--emerald-soft);
+      color: var(--forest);
+    }
+
+    /* Right Bento Content */
+    .bento-main {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .bento-card {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 20px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .bento-card:hover {
+      border-color: var(--emerald);
+    }
+
+    .card-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--emerald);
+      margin-bottom: 6px;
+    }
+
+    .card-heading {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .hero-banner {
+      background: linear-gradient(125deg, #064e3b 0%, #047857 60%, #0f766e 100%);
+      color: #ffffff;
+      border: none;
+    }
+
+    .hero-banner .card-label {
+      color: #a7f3d0;
+    }
+
+    .hero-banner .card-heading {
+      color: #ffffff;
+      font-size: 1.55rem;
+      margin-bottom: 8px;
+    }
+
+    .hero-banner p {
+      color: #ecfdf5;
+      font-size: 0.93rem;
+      max-width: 68ch;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .kpi-box {
+      background-color: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 11px;
+      padding: 12px;
+      transition: transform 0.2s ease;
+    }
+
+    .kpi-box:hover {
+      transform: translateY(-2px);
+    }
+
+    .kpi-num {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #fde68a;
+    }
+
+    .kpi-text {
+      font-size: 0.78rem;
+      color: #d1fae5;
+    }
+
+    .bento-row {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 18px;
+    }
+
+    /* Experience Timeline */
+    .exp-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .exp-tile {
+      background-color: var(--bg-tile);
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--emerald);
+      border-radius: 11px;
+      padding: 12px 14px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .exp-tile:hover {
+      transform: translateX(4px);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+    }
+
+    .exp-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .exp-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .exp-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background-color: var(--emerald-soft);
+      color: var(--forest);
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .exp-place {
+      font-size: 0.83rem;
+      color: var(--sub);
+      margin-top: 3px;
+    }
+
+    /* Skills & Bars */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .f-pill {
+      border: 1px solid var(--line);
+      background-color: var(--bg-tile);
+      color: var(--ink);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .f-pill.active,
+    .f-pill:hover {
+      background-color: var(--emerald);
+      border-color: var(--emerald);
+      color: #ffffff;
+    }
+
+    .skill-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .skill-row {
+      background-color: var(--bg-tile);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 8px 11px;
+      transition: opacity 0.25s ease, transform 0.2s ease;
+    }
+
+    .skill-row:hover {
+      transform: translateY(-1px);
+    }
+
+    .skill-row.hidden-item {
+      display: none;
+    }
+
+    .skill-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .bar-bg {
+      height: 6px;
+      background-color: var(--line);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--emerald), var(--amber));
+      border-radius: 999px;
+      transition: width 0.9s ease;
+    }
+
+    /* Hobbies & Interactive Cards */
+    .hobby-tiles {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .hobby-tile {
+      background-color: var(--bg-tile);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .hobby-tile:hover {
+      transform: translateY(-3px);
+      border-color: var(--emerald);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.07);
+    }
+
+    .hobby-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .hobby-hint {
+      font-size: 0.76rem;
+      color: var(--emerald);
+      font-weight: 700;
+      margin-top: 6px;
+      display: block;
+    }
+
+    /* Contact Strip */
+    .contact-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background-color: var(--bg-tile);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.88rem;
+    }
+
+    .copy-chip {
+      background-color: var(--emerald);
+      color: #ffffff;
+      border: none;
+      border-radius: 7px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .copy-chip:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background-color: var(--bg-panel);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--emerald);
+      border-radius: 14px;
+      max-width: 440px;
+      width: 100%;
+      padding: 20px;
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      border-radius: 6px;
+      padding: 3px 9px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: var(--forest);
+      color: #ffffff;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+      pointer-events: none;
+      z-index: 250;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .shell {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+      }
+
+      .bento-row,
+      .kpi-strip,
+      .hobby-tiles {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
-    <h1>This is my first Web Page publish test.</h1>
+  <div class="top-bar" id="topBar"></div>
+
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="avatar-box">LE</div>
+      <h1 class="side-name">Louie T Encarnacion</h1>
+      <p class="side-role">Intelligence Personnel</p>
+      <p class="side-unit">Intelligence Battalion, Philippine Marine Corps</p>
+
+      <nav class="side-nav" aria-label="Section Navigation">
+        <a class="side-link active" href="#summary">Summary</a>
+        <a class="side-link" href="#experience">Experience</a>
+        <a class="side-link" href="#skills">Skills &amp; Competencies</a>
+        <a class="side-link" href="#hobbies">Hobbies</a>
+        <a class="side-link" href="#contact">Contact</a>
+      </nav>
+
+      <div class="side-meta">
+        <div><strong>Contact:</strong> 09164180152</div>
+        <div><strong>Email:</strong> sarge.enca@gmail.com</div>
+      </div>
+
+      <button class="mode-toggle" id="modeToggle" type="button">Switch Dark / Light</button>
+    </aside>
+
+    <div class="bento-main">
+      <section id="summary" class="bento-card hero-banner">
+        <div class="card-label">Professional Summary</div>
+        <h2 class="card-heading">Security-Focused &amp; Continuously Upskilling</h2>
+        <p>
+          Physically fit and security-focused military professional with eight (8) years of proven military background in
+          counterintelligence, anti-espionage and anti-sabotage. Presently learning HTML and CSS languages to improve my
+          programming skills and build my own website portfolio.
+        </p>
+
+        <div class="kpi-strip">
+          <div class="kpi-box">
+            <div class="kpi-num">8 Yrs</div>
+            <div class="kpi-text">Military Intelligence Background</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-num">HTML/CSS</div>
+            <div class="kpi-text">Active Web Portfolio Learning</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-num">PMC</div>
+            <div class="kpi-text">Intelligence Battalion</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="bento-row">
+        <section id="experience" class="bento-card">
+          <div class="card-label">Career Path</div>
+          <h2 class="card-heading">Professional Experience</h2>
+
+          <div class="exp-stack">
+            <article class="exp-tile">
+              <div class="exp-head">
+                <h3 class="exp-title">Agent Handler</h3>
+                <span class="exp-badge">2018 - Present</span>
+              </div>
+              <p class="exp-place">Philippine Marine Corps</p>
+            </article>
+
+            <article class="exp-tile">
+              <div class="exp-head">
+                <h3 class="exp-title">Glass and Aluminum Subcontractor</h3>
+                <span class="exp-badge">2017 - 2018</span>
+              </div>
+              <p class="exp-place">MJ Aluminum Corporation</p>
+            </article>
+
+            <article class="exp-tile">
+              <div class="exp-head">
+                <h3 class="exp-title">Full Welder</h3>
+                <span class="exp-badge">2016 - 2017</span>
+              </div>
+              <p class="exp-place">Grand Asia Integrated Natural Coco Products</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="skills" class="bento-card">
+          <div class="card-label">Capabilities</div>
+          <h2 class="card-heading">Skills &amp; Core Competencies</h2>
+
+          <div class="filter-pills">
+            <button class="f-pill active" data-filter="all" type="button">All</button>
+            <button class="f-pill" data-filter="skill" type="button">Skills</button>
+            <button class="f-pill" data-filter="core" type="button">Core Competencies</button>
+          </div>
+
+          <ul class="skill-list" id="skillList">
+            <li class="skill-row" data-type="skill" data-level="65">
+              <div class="skill-top"><span>Basic Programming Script and Interpretation</span><span>65%</span></div>
+              <div class="bar-bg"><div class="bar-fill"></div></div>
+            </li>
+            <li class="skill-row" data-type="skill" data-level="65">
+              <div class="skill-top"><span>Basic Data Analysis and Integration</span><span>65%</span></div>
+              <div class="bar-bg"><div class="bar-fill"></div></div>
+            </li>
+            <li class="skill-row" data-type="skill" data-level="85">
+              <div class="skill-top"><span>Microsoft Office</span><span>85%</span></div>
+              <div class="bar-bg"><div class="bar-fill"></div></div>
+            </li>
+            <li class="skill-row" data-type="core" data-level="95">
+              <div class="skill-top"><span>Intelligence Gathering</span><span>95%</span></div>
+              <div class="bar-bg"><div class="bar-fill"></div></div>
+            </li>
+            <li class="skill-row" data-type="core" data-level="95">
+              <div class="skill-top"><span>Operational Security</span><span>95%</span></div>
+              <div class="bar-bg"><div class="bar-fill"></div></div>
+            </li>
+            <li class="skill-row" data-type="core" data-level="80">
+              <div class="skill-top"><span>Computer Literacy</span><span>80%</span></div>
+              <div class="bar-bg"><div class="bar-fill"></div></div>
+            </li>
+            <li class="skill-row" data-type="core" data-level="90">
+              <div class="skill-top"><span>Leadership</span><span>90%</span></div>
+              <div class="bar-bg"><div class="bar-fill"></div></div>
+            </li>
+            <li class="skill-row" data-type="core" data-level="90">
+              <div class="skill-top"><span>Team Player</span><span>90%</span></div>
+              <div class="bar-bg"><div class="bar-fill"></div></div>
+            </li>
+            <li class="skill-row" data-type="core" data-level="88">
+              <div class="skill-top"><span>Adaptability and continuous technical learning</span><span>88%</span></div>
+              <div class="bar-bg"><div class="bar-fill"></div></div>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <section id="hobbies" class="bento-card">
+        <div class="card-label">Personal Interests</div>
+        <h2 class="card-heading">Hobbies</h2>
+        <div class="hobby-tiles">
+          <div class="hobby-tile" data-title="DIY Projects" data-note="Hands-on building, practical problem-solving, and creative fabrication outside work.">
+            <div class="hobby-title">DIY Projects</div>
+            <span class="hobby-hint">Click for note &rarr;</span>
+          </div>
+          <div class="hobby-tile" data-title="Exhibits, Museum and Art Galleries" data-note="Exploring visual culture, history, curation, and design inspiration for web layouts.">
+            <div class="hobby-title">Exhibits, Museum and Art Galleries</div>
+            <span class="hobby-hint">Click for note &rarr;</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="bento-card">
+        <div class="card-label">Direct Connection</div>
+        <h2 class="card-heading">Contact</h2>
+        <div class="contact-bar">
+          <div>
+            <strong>Contact:</strong> 09164180152 &nbsp;|&nbsp; <strong>Email:</strong> sarge.enca@gmail.com
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="copy-chip" data-copy="09164180152" type="button">Copy Contact</button>
+            <button class="copy-chip" data-copy="sarge.enca@gmail.com" type="button">Copy Email</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="hobbyModal">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3 id="mTitle">Hobby</h3>
+        <button class="modal-close" id="mClose" type="button">X</button>
+      </div>
+      <p id="mText" style="color: var(--sub); font-size: 0.9rem;"></p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Copied</div>
+
+  <script>
+    (function () {
+      var modeToggle = document.getElementById("modeToggle");
+      var topBar = document.getElementById("topBar");
+      var sideLinks = document.querySelectorAll(".side-link");
+      var cards = document.querySelectorAll(".bento-card");
+      var filterPills = document.querySelectorAll(".f-pill");
+      var skillRows = document.querySelectorAll("#skillList .skill-row");
+      var hobbyTiles = document.querySelectorAll(".hobby-tile");
+      var modalBg = document.getElementById("hobbyModal");
+      var mTitle = document.getElementById("mTitle");
+      var mText = document.getElementById("mText");
+      var mClose = document.getElementById("mClose");
+      var copyChips = document.querySelectorAll(".copy-chip");
+      var toast = document.getElementById("toast");
+
+      modeToggle.addEventListener("click", function () {
+        document.body.classList.toggle("slate-dark");
+      });
+
+      setTimeout(function () {
+        skillRows.forEach(function (row) {
+          var lvl = row.getAttribute("data-level") || "70";
+          var fill = row.querySelector(".bar-fill");
+          if (fill) {
+            fill.style.width = lvl + "%";
+          }
+        });
+      }, 180);
+
+      filterPills.forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          filterPills.forEach(function (p) { p.classList.remove("active"); });
+          pill.classList.add("active");
+          var filter = pill.getAttribute("data-filter");
+
+          skillRows.forEach(function (row) {
+            var type = row.getAttribute("data-type");
+            row.classList.toggle("hidden-item", filter !== "all" && type !== filter);
+          });
+        });
+      });
+
+      hobbyTiles.forEach(function (tile) {
+        tile.addEventListener("click", function () {
+          mTitle.textContent = tile.getAttribute("data-title");
+          mText.textContent = tile.getAttribute("data-note");
+          modalBg.classList.add("open");
+        });
+      });
+
+      mClose.addEventListener("click", function () {
+        modalBg.classList.remove("open");
+      });
+
+      modalBg.addEventListener("click", function (e) {
+        if (e.target === modalBg) {
+          modalBg.classList.remove("open");
+        }
+      });
+
+      copyChips.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var text = btn.getAttribute("data-copy");
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text);
+          }
+          toast.textContent = "Copied: " + text;
+          toast.classList.add("show");
+          setTimeout(function () {
+            toast.classList.remove("show");
+          }, 1800);
+        });
+      });
+
+      window.addEventListener("scroll", function () {
+        var y = window.scrollY || document.documentElement.scrollTop;
+        var h = document.documentElement.scrollHeight - window.innerHeight;
+        topBar.style.width = (h > 0 ? (y / h) * 100 : 0) + "%";
+
+        var current = "";
+        cards.forEach(function (c) {
+          if (y >= c.offsetTop - 120) {
+            current = c.getAttribute("id");
+          }
+        });
+        if (current) {
+          sideLinks.forEach(function (a) {
+            a.classList.toggle("active", a.getAttribute("href") === "#" + current);
+          });
+        }
+      }, { passive: true });
+    })();
+  </script>
 </body>
 </html>
